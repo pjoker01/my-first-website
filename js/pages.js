@@ -10,6 +10,7 @@ const canvas=document.getElementById("space");if(!canvas){console.warn("PJ pages
   const frame=modal.querySelector(".assistant-frame");
   function openAssistant(e){e.preventDefault();modal.classList.add("open");document.body.dataset.assistantOpen="1";}
   function closeAssistant(){modal.classList.remove("open");document.body.dataset.assistantOpen="0";}
+  window.addEventListener("message",function(event){if(event.origin==="https://assistant.pjwebdev.online"&&event.data&&event.data.type==="pj-assistant-close")closeAssistant();});
   document.querySelectorAll('a[href="'+assistantUrl+'"],a[data-assistant]').forEach(a=>a.addEventListener("click",openAssistant));
   modal.querySelector(".assistant-close").addEventListener("click",closeAssistant);
   modal.querySelector(".assistant-modal-backdrop").addEventListener("click",closeAssistant);
