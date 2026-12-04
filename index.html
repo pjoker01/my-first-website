@@ -330,6 +330,10 @@
     button.querySelector('span:last-child').textContent=open?'Close assistant':'Talk to PJ';
     if(open&&frame&&frame.getAttribute('src')==='about:blank')frame.setAttribute('src',frame.dataset.src);
   }
+  window.addEventListener('message',function(event){
+    if(event.origin!=='https://assistant.pjwebdev.online')return;
+    if(event.data&&event.data.type==='pj-assistant-close')setOpen(false);
+  });
   button.addEventListener('click',function(){setOpen(!panel.classList.contains('is-open'));});
   document.addEventListener('keydown',function(event){if(event.key==='Escape')setOpen(false);});
 })();
