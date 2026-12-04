@@ -140,3 +140,63 @@
 
 /* Accessibility: raise muted homepage copy to readable contrast on the dark surfaces. */
 .home-micro,.home-strip-item span,.home-section-intro,.home-service p,.home-project-copy span,.home-feature-row,.home-price p,.home-price ul,.home-cta p,.home-faq-list details p,.home-solution-note{color:#b8b3aa}
+
+
+/* Mobile hero composition: keep the floating holo-cards clear of the central message. */
+@media(max-width:560px){
+  .pj-orbit-visual{
+    min-height:430px;
+    margin-top:8px;
+    overflow:visible;
+  }
+  .pj-holo-main{
+    width:86%;
+    min-height:210px;
+    top:50%;
+    left:50%;
+    padding:20px;
+    transform:translate(-50%,-50%);
+  }
+  .pj-holo-main strong{
+    margin:38px 0 18px;
+    font-size:clamp(2rem,9vw,2.35rem);
+  }
+  .pj-holo-left,
+  .pj-holo-right{
+    width:40%;
+    min-width:0;
+    max-width:150px;
+    padding:10px 12px;
+    gap:5px;
+    animation:none;
+  }
+  .pj-holo-left{
+    top:0;
+    left:2%;
+    right:auto;
+    bottom:auto;
+    transform:rotate(-4deg);
+  }
+  .pj-holo-right{
+    top:auto;
+    left:auto;
+    right:2%;
+    bottom:0;
+    transform:rotate(4deg);
+  }
+  .pj-holo-float b{font-size:.5rem;line-height:1.35}
+  .pj-holo-float small{font-size:.46rem;line-height:1.4}
+  .pj-holo-icon{font-size:1rem}
+  .pj-visual-caption{
+    bottom:-7%;
+    left:50%;
+    width:100%;
+    text-align:center;
+    transform:translateX(-50%);
+  }
+}
+@media(max-width:380px){
+  .pj-orbit-visual{min-height:410px}
+  .pj-holo-main{width:84%;min-height:200px}
+  .pj-holo-left,.pj-holo-right{width:39%;padding:9px 10px}
+}
