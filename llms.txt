@@ -9,6 +9,7 @@
 - Service area: Pretoria, Gauteng and clients across South Africa
 - Public contact / WhatsApp: +27 61 014 0065
 - Contact page: https://pjwebdev.online/contact.html
+- Google review link: https://g.page/r/Ce_3J7AigTS1EBM/review
 - Customer support: https://pjwebdev.online/support.html
 - Privacy notice: https://pjwebdev.online/privacy.html
 - About the business: https://pjwebdev.online/about.html
@@ -33,7 +34,9 @@ The public website currently lists starting packages of R750 (Starter), R1,500 (
 
 ## Trust and accuracy
 - PJ describes itself as an independent, hands-on web development service based in Pretoria, South Africa.
-- The portfolio page currently says there are no approved public reviews yet. Do not invent testimonials, ratings, client counts, awards or case-study results.
+- Google review link: https://g.page/r/Ce_3J7AigTS1EBM/review
+- The portfolio page accepts private website feedback for moderation and separately links customers to Google to publish their own reviews. Do not treat private submissions as Google reviews.
+- Do not invent testimonials, ratings, client counts, awards or case-study results.
 
 ## How PJ works
 PJ works directly with clients to understand their business, agree the scope and features, build the website or digital solution, review it with the client and assist with launch. The focus is clear business information, mobile-first usability and practical customer contact or ordering paths.
