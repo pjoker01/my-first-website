@@ -110,6 +110,100 @@
 </div>
 </section>
 
+
+<section class="pj-enquiry-section" aria-labelledby="pj-enquiry-title">
+  <div class="pj-enquiry-heading">
+    <span class="number">PROJECT ENQUIRY · DIRECT TO PJ</span>
+    <h2 id="pj-enquiry-title">Tell me what you <em>want to build.</em></h2>
+    <p>Send the basics here. Your enquiry is saved to PJ's lead system so it can be followed up. No payment or commitment is required to enquire.</p>
+  </div>
+  <form id="pj-lead-form" class="pj-enquiry-form">
+    <div class="pj-enquiry-fields">
+      <label>Your name<input name="name" autocomplete="name" maxlength="100" required placeholder="e.g. Thabo Mokoena"></label>
+      <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required placeholder="+27 ..."></label>
+      <label>Email <span>(optional)</span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"></label>
+      <label>What do you need?
+        <select name="projectType" required>
+          <option value="">Choose a service</option>
+          <option>Business website or redesign</option>
+          <option>Online store / e-commerce</option>
+          <option>SEO and Google visibility</option>
+          <option>AI chatbot or business automation</option>
+          <option>Custom website or web application</option>
+          <option>Not sure yet — help me decide</option>
+        </select>
+      </label>
+      <label>When would you like to start?
+        <select name="timeframe" required>
+          <option value="">Choose a timeframe</option>
+          <option>As soon as possible</option>
+          <option>Within 2–4 weeks</option>
+          <option>Within 1–3 months</option>
+          <option>Just exploring options</option>
+        </select>
+      </label>
+      <label class="pj-enquiry-summary">Briefly describe what you need
+        <textarea name="summary" rows="5" maxlength="1800" required placeholder="Tell me about your business, what you want the website or automation to do, and any important details."></textarea>
+      </label>
+    </div>
+    <label class="pj-enquiry-consent"><input type="checkbox" required><span>I agree that PJ Web Development may contact me about this enquiry. See the <a href="privacy.html">privacy notice</a>.</span></label>
+    <div class="pj-enquiry-submit-row">
+      <button class="btn primary" id="pj-lead-submit" type="submit">Send project enquiry <span aria-hidden="true">↗</span></button>
+      <p id="pj-lead-status" role="status" aria-live="polite">Your details are used to respond to this enquiry.</p>
+    </div>
+  </form>
+</section>
+<style>
+.pj-enquiry-section{margin:54px 0 64px;padding:clamp(22px,4vw,42px);border:1px solid rgba(255,190,126,.25);border-radius:24px;background:linear-gradient(145deg,rgba(255,174,105,.075),rgba(255,255,255,.018))}
+.pj-enquiry-heading{max-width:720px;margin-bottom:28px}.pj-enquiry-heading h2{margin:12px 0}.pj-enquiry-heading h2 em{font-style:normal;color:#f3b46d}.pj-enquiry-heading p{color:#aaa;line-height:1.75;font-size:.88rem;max-width:650px}
+.pj-enquiry-form{display:grid;gap:20px}.pj-enquiry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.pj-enquiry-fields label{display:grid;gap:8px;color:#f4eee6;font-size:.76rem;font-weight:700}.pj-enquiry-fields label span{color:#aaa;font-weight:500}.pj-enquiry-fields input,.pj-enquiry-fields select,.pj-enquiry-fields textarea{width:100%;min-width:0;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:#111015;color:#f8f4ed;padding:13px 14px;font:500 .82rem Manrope,Arial,sans-serif;outline:none}.pj-enquiry-fields input:focus,.pj-enquiry-fields select:focus,.pj-enquiry-fields textarea:focus{border-color:#f3b46d;box-shadow:0 0 0 3px rgba(243,180,109,.12)}.pj-enquiry-fields select{color-scheme:dark}.pj-enquiry-fields textarea{resize:vertical;min-height:125px}.pj-enquiry-fields input::placeholder,.pj-enquiry-fields textarea::placeholder{color:#777}.pj-enquiry-summary{grid-column:1/-1}
+.pj-enquiry-consent{display:flex;align-items:flex-start;gap:10px;color:#aaa;font-size:.7rem;line-height:1.6}.pj-enquiry-consent input{margin:3px 0 0;accent-color:#f3b46d}.pj-enquiry-consent a{color:#f3b46d;text-decoration:underline}.pj-enquiry-submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.pj-enquiry-submit-row button{border:0;cursor:pointer}.pj-enquiry-submit-row button:disabled{opacity:.6;cursor:wait}.pj-enquiry-submit-row p{margin:0;color:#999;font-size:.68rem}.pj-enquiry-submit-row p.is-error{color:#ff9b8e}.pj-enquiry-submit-row p.is-success{color:#9ee0b2}
+@media(max-width:620px){.pj-enquiry-fields{grid-template-columns:1fr}.pj-enquiry-summary{grid-column:auto}.pj-enquiry-submit-row{align-items:stretch;flex-direction:column}.pj-enquiry-submit-row button{width:100%}}
+</style>
+<script>
+(function(){
+  var form=document.getElementById('pj-lead-form');
+  if(!form)return;
+  var button=document.getElementById('pj-lead-submit');
+  var status=document.getElementById('pj-lead-status');
+  var endpoint='https://chat.pjwebdev.online/api/pj-assistant/leads';
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    var data=new FormData(form);
+    var summary=String(data.get('summary')||'').trim();
+    var payload={
+      name:String(data.get('name')||'').trim(),
+      phone:String(data.get('phone')||'').trim(),
+      email:String(data.get('email')||'').trim(),
+      projectType:String(data.get('projectType')||'').trim(),
+      timeframe:String(data.get('timeframe')||'').trim(),
+      summary:summary+'\n\nSource: PJ Web Development website contact form.',
+      stage:'qualified'
+    };
+    button.disabled=true;
+    button.textContent='Sending enquiry…';
+    status.className='';
+    status.textContent='Securely submitting your enquiry…';
+    try{
+      var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),mode:'cors',credentials:'omit'});
+      var result=await response.json().catch(function(){return {};});
+      if(!response.ok||!result.success)throw new Error(result.error||'Your enquiry could not be saved. Please try WhatsApp instead.');
+      form.reset();
+      status.className='is-success';
+      status.textContent=result.whatsappNotified?'Enquiry saved — PJ has also been notified.':'Enquiry saved successfully. PJ can now follow up with you.';
+      if(window.dataLayer&&Array.isArray(window.dataLayer))window.dataLayer.push({event:'generate_lead',lead_source:'website_contact_form',lead_type:payload.projectType});
+    }catch(error){
+      status.className='is-error';
+      status.textContent=error&&error.message?error.message:'Something went wrong. Please try WhatsApp instead.';
+    }finally{
+      button.disabled=false;
+      button.innerHTML='Send project enquiry <span aria-hidden="true">↗</span>';
+    }
+  });
+})();
+</script>
+
 <section class="contact-information" aria-labelledby="contact-process-title">
 <div class="contact-information-copy">
 <span class="number">A SIMPLE START</span>
