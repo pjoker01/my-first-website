@@ -242,6 +242,22 @@
     <div class="home-actions home-actions-center"><a class="btn" href="work.html">View Full Portfolio ↗</a></div>
   </section>
 
+
+  <section class="home-section pj-testimonials" id="pj-testimonials" aria-labelledby="pj-testimonials-heading">
+    <div class="home-section-head">
+      <div><p class="home-number">06 / CUSTOMER EXPERIENCES</p><h2 class="home-section-title" id="pj-testimonials-heading">Good work. Real <em>experiences.</em></h2></div>
+      <p class="home-section-intro">Honest feedback from people who have worked with PJ Web Development. Every testimonial is reviewed before it appears here.</p>
+    </div>
+    <div class="pj-testimonial-grid" id="pj-approved-testimonials" aria-live="polite" aria-busy="true">
+      <p class="pj-testimonial-state">Loading customer feedback…</p>
+    </div>
+    <div class="home-actions">
+      <a class="btn" href="work.html#pj-review-section">Share your website experience ↗</a>
+      <a class="btn primary" href="contact.html">Work with PJ ↗</a>
+    </div>
+    <p class="pj-testimonial-note">Only reviews approved by PJ are shown. Feedback is not published automatically when submitted.</p>
+  </section>
+
   <section class="home-feature" aria-labelledby="why-heading">
     <div><p class="home-number">04 / WHY PJ</p><h2 class="home-section-title" id="why-heading">More than a <em>pretty page.</em></h2></div>
     <div class="home-feature-list">
@@ -353,6 +369,38 @@
   });
   button.addEventListener('click',function(){setOpen(!panel.classList.contains('is-open'));});
   document.addEventListener('keydown',function(event){if(event.key==='Escape')setOpen(false);});
+})();
+</script>
+
+
+<script>
+(function(){
+  var root=document.getElementById('pj-approved-testimonials');
+  if(!root)return;
+  var endpoint='https://chat.pjwebdev.online/api/reviews?source=website';
+  function element(tag,className,value){var node=document.createElement(tag);if(className)node.className=className;if(value!==undefined)node.textContent=value;return node;}
+  function render(reviews){
+    root.replaceChildren();
+    if(!reviews.length){root.appendChild(element('p','pj-testimonial-state','Customer stories will appear here once the first reviews are approved.'));root.setAttribute('aria-busy','false');return;}
+    reviews.slice(0,6).forEach(function(review){
+      var card=element('article','pj-testimonial-card');
+      var stars=element('div','pj-testimonial-stars','★'.repeat(Math.max(0,Math.min(5,Number(review.rating)||0))));
+      stars.setAttribute('aria-label',String(review.rating)+' out of 5 stars');
+      card.appendChild(stars);
+      card.appendChild(element('span','pj-testimonial-quote','“'));
+      card.appendChild(element('p','pj-testimonial-copy',String(review.review_text||'')));
+      var footer=element('div','pj-testimonial-byline');
+      footer.appendChild(element('strong','',String(review.reviewer_name||'Customer')));
+      if(review.business_name)footer.appendChild(element('span','',String(review.business_name)));
+      card.appendChild(footer);
+      root.appendChild(card);
+    });
+    root.setAttribute('aria-busy','false');
+  }
+  fetch(endpoint,{method:'GET',mode:'cors',headers:{'Accept':'application/json'}})
+    .then(function(response){if(!response.ok)throw new Error('Reviews unavailable');return response.json();})
+    .then(function(data){render(Array.isArray(data.reviews)?data.reviews:[]);})
+    .catch(function(){root.replaceChildren(element('p','pj-testimonial-state','Customer feedback is temporarily unavailable. Please check back soon.'));root.setAttribute('aria-busy','false');});
 })();
 </script>
 
