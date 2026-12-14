@@ -193,6 +193,8 @@
       status.className='is-success';
       status.textContent=result.whatsappNotified?'Enquiry saved — PJ has also been notified.':'Enquiry saved successfully. PJ can now follow up with you.';
       if(window.dataLayer&&Array.isArray(window.dataLayer))window.dataLayer.push({event:'generate_lead',lead_source:'website_contact_form',lead_type:payload.projectType});
+      // Only redirect after the lead API confirms the enquiry was saved.
+      window.setTimeout(function(){window.location.assign('/quote-thank-you.html');},900);
     }catch(error){
       status.className='is-error';
       status.textContent=error&&error.message?error.message:'Something went wrong. Please try WhatsApp instead.';
