@@ -52,3 +52,22 @@ const toggle=document.getElementById("menuToggle"),drawer=document.getElementByI
   modal.querySelector(".assistant-modal-backdrop").addEventListener("click",closeAssistant);
   addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeAssistant()});
 })();
+
+/* PJ shared cinematic scroll choreography across every public page. */
+(function(){
+ 'use strict';
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var bar=document.querySelector('.pj-global-progress');
+ if(!bar){bar=document.createElement('div');bar.className='pj-global-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';document.body.appendChild(bar);}
+ var fill=bar.firstElementChild,ticking=false;
+ function progress(){var d=document.documentElement,max=d.scrollHeight-innerHeight;fill.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';ticking=false;}
+ function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(progress);}}
+ window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});progress();
+ if(reduce)return;
+ var selectors=['.page > .page-kicker','.page > h1','.page > .page-intro','.page > .content-grid','.page > .info-band','.page > .pricing-info','.page > .price-grid','.page > .faq','.page > .cta-box','.page > .contact-layout','.page > .contact-next','.home-main > section'];
+ document.querySelectorAll(selectors.join(',')).forEach(function(el){el.classList.add('pj-reveal');});
+ document.querySelectorAll('.panel,.price,.contact-card,.home-service,.home-solution,.home-project,.home-faq-list details').forEach(function(el,i){el.classList.add('pj-reveal-child');el.style.setProperty('--pj-delay',(Math.min(i%6,5)*65)+'ms');});
+ if(!('IntersectionObserver' in window)){document.querySelectorAll('.pj-reveal,.pj-reveal-child').forEach(function(el){el.classList.add('pj-in-view')});return;}
+ var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('pj-in-view');observer.unobserve(entry.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('.pj-reveal,.pj-reveal-child').forEach(function(el){observer.observe(el);});
+})();
