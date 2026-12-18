@@ -93,6 +93,11 @@
           },
           {
             "@type": "OfferCatalog",
+            "name": "Restaurant and Bakery Website Design in Pretoria",
+            "url": "https://pjwebdev.online/restaurant-website-design-pretoria.html"
+          },
+          {
+            "@type": "OfferCatalog",
             "name": "Online Store Development",
             "url": "https://pjwebdev.online/online-store-development-south-africa.html"
           },
@@ -190,7 +195,7 @@
     </div>
     <div class="home-service-grid">
       <article class="home-service"><small>01</small><h3>Business Websites</h3><p>Professional websites for businesses that need a strong online presence and an easy way for customers to get in touch.</p></article>
-      <article class="home-service"><small>02</small><h3>Restaurant & Bakery</h3><p>Menus, galleries, locations, product information and WhatsApp ordering experiences built around hungry customers.</p></article>
+      <article class="home-service"><small>02</small><h3><a href="restaurant-website-design-pretoria.html">Restaurant &amp; Bakery Websites</a></h3><p>Menus, galleries, locations, product information and WhatsApp ordering experiences built around hungry customers. <a href="restaurant-website-design-pretoria.html">Explore restaurant website design ↗</a></p></article>
       <article class="home-service"><small>03</small><h3>Landing Pages</h3><p>Focused pages for products, services, promotions and campaigns where every section has a purpose.</p></article>
       <article class="home-service"><small>04</small><h3>Online Stores</h3><p>Clean shopping experiences that present products clearly and guide customers toward ordering.</p></article>
       <article class="home-service"><small>05</small><h3>Website Redesigns</h3><p>Modernise an old website, improve the mobile layout and make the customer journey easier to follow.</p></article>
@@ -380,9 +385,10 @@
   if(!root)return;
   var endpoint='https://chat.pjwebdev.online/api/reviews?source=website';
   function element(tag,className,value){var node=document.createElement(tag);if(className)node.className=className;if(value!==undefined)node.textContent=value;return node;}
+  function renderFallback(message){var note=element('p','pj-testimonial-state',message);var link=element('a','btn','Explore the portfolio ↗');link.href='work.html';link.style.display='inline-flex';link.style.marginTop='14px';note.appendChild(document.createElement('br'));note.appendChild(link);root.replaceChildren(note);root.setAttribute('aria-busy','false');}
   function render(reviews){
     root.replaceChildren();
-    if(!reviews.length){root.appendChild(element('p','pj-testimonial-state','Customer stories will appear here once the first reviews are approved.'));root.setAttribute('aria-busy','false');return;}
+    if(!reviews.length){renderFallback('No approved customer reviews are published yet. Explore the live projects while the first reviews are being collected.');return;}
     reviews.slice(0,6).forEach(function(review){
       var card=element('article','pj-testimonial-card');
       var stars=element('div','pj-testimonial-stars','★'.repeat(Math.max(0,Math.min(5,Number(review.rating)||0))));
@@ -401,7 +407,7 @@
   fetch(endpoint,{method:'GET',mode:'cors',headers:{'Accept':'application/json'}})
     .then(function(response){if(!response.ok)throw new Error('Reviews unavailable');return response.json();})
     .then(function(data){render(Array.isArray(data.reviews)?data.reviews:[]);})
-    .catch(function(){root.replaceChildren(element('p','pj-testimonial-state','Customer feedback is temporarily unavailable. Please check back soon.'));root.setAttribute('aria-busy','false');});
+    .catch(function(){renderFallback('Customer reviews are temporarily unavailable. You can still explore completed website and store demos.');});
 })();
 </script>
 
