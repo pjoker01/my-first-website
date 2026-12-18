@@ -1,4 +1,40 @@
-const canvas=document.getElementById("space");if(!canvas){console.warn("PJ pages: #space canvas not found; skipping background animation.");}else{const ctx=canvas.getContext("2d");let stars=[],shooters=[],w,h,dpr;function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(280,Math.floor(w*h/6000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,p:Math.random()*6.28}))}function draw(){ctx.clearRect(0,0,w,h);stars.forEach(s=>{s.p+=.01;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle="rgba(255,238,201,"+(.18+Math.abs(Math.sin(s.p))*.62)+")";ctx.fill()});if(Math.random()<.02)shooters.push({x:w+50,y:Math.random()*h*.7,vx:-7,vy:2.5,len:90,life:1});shooters.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.life-=.02;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x+s.len,s.y-s.len*.22);ctx.strokeStyle="rgba(255,218,160,"+Math.max(0,s.life)*.75+")";ctx.stroke()});shooters=shooters.filter(s=>s.life>0&&s.x>-200);requestAnimationFrame(draw)}resize();addEventListener("resize",resize);draw();}const toggle=document.getElementById("menuToggle"),drawer=document.getElementById("drawer"),backdrop=document.getElementById("drawerBackdrop"),close=document.getElementById("drawerClose");function menu(open){drawer.classList.toggle("open",open);backdrop.classList.toggle("open",open);toggle.setAttribute("aria-expanded",open);drawer.setAttribute("aria-hidden",!open);document.body.style.overflow=open?"hidden":""}toggle.onclick=()=>menu(true);close.onclick=()=>menu(false);backdrop.onclick=()=>menu(false);document.querySelectorAll(".drawer-nav a").forEach(a=>a.onclick=()=>menu(false));addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});document.querySelectorAll('a[href$=".html"]').forEach(a=>a.addEventListener("click",e=>{const href=a.getAttribute("href");if(!href.startsWith("#")){e.preventDefault();document.body.classList.add("leaving");setTimeout(()=>location.href=href,180)}}));
+const canvas=document.getElementById("space");
+if(!canvas){console.warn("PJ pages: #space canvas not found; skipping background animation.");}
+else{
+  const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduceMotion){canvas.style.display="none";}
+  else{
+    const ctx=canvas.getContext("2d");
+    let stars=[],shooters=[],w=0,h=0,dpr=1,raf=0,lastFrame=0;
+    function resize(){
+      dpr=Math.min(window.devicePixelRatio||1,1.5);
+      w=window.innerWidth;h=window.innerHeight;
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+      canvas.style.width=w+"px";canvas.style.height=h+"px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      stars=Array.from({length:Math.min(110,Math.floor(w*h/10000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.25+.25,p:Math.random()*6.28}));
+    }
+    function draw(now){
+      raf=0;
+      if(document.hidden)return;
+      if(now-lastFrame<32){raf=requestAnimationFrame(draw);return;}
+      lastFrame=now;
+      ctx.clearRect(0,0,w,h);
+      stars.forEach(s=>{s.p+=.012;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle="rgba(255,238,201,"+(.18+Math.abs(Math.sin(s.p))*.5)+")";ctx.fill()});
+      if(Math.random()<.012)shooters.push({x:w+50,y:Math.random()*h*.7,vx:-7,vy:2.5,len:75,life:1});
+      shooters.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.life-=.025;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x+s.len,s.y-s.len*.22);ctx.strokeStyle="rgba(255,218,160,"+Math.max(0,s.life)*.65+")";ctx.stroke()});
+      shooters=shooters.filter(s=>s.life>0&&s.x>-200);
+      raf=requestAnimationFrame(draw);
+    }
+    function start(){if(!document.hidden&&!raf)raf=requestAnimationFrame(draw);}
+    function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+    resize();
+    window.addEventListener("resize",resize,{passive:true});
+    document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+    start();
+  }
+}
+const toggle=document.getElementById("menuToggle"),drawer=document.getElementById("drawer"),backdrop=document.getElementById("drawerBackdrop"),close=document.getElementById("drawerClose");function menu(open){drawer.classList.toggle("open",open);backdrop.classList.toggle("open",open);toggle.setAttribute("aria-expanded",open);drawer.setAttribute("aria-hidden",!open);document.body.style.overflow=open?"hidden":""}toggle.onclick=()=>menu(true);close.onclick=()=>menu(false);backdrop.onclick=()=>menu(false);document.querySelectorAll(".drawer-nav a").forEach(a=>a.onclick=()=>menu(false));addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});document.querySelectorAll('a[href$=".html"]').forEach(a=>a.addEventListener("click",e=>{const href=a.getAttribute("href");if(!href.startsWith("#")){e.preventDefault();document.body.classList.add("leaving");setTimeout(()=>location.href=href,180)}}));
 
 // PJ Assistant opens inside the current page instead of navigating away.
 (function(){
