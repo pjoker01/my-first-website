@@ -98,8 +98,8 @@ body:after{
 /* PJ GLOBAL GOLDEN SUNSET SYSTEM — shared across every public page */
 :root{--bg:#08070b;--pj-amber:#ffd39a;--pj-gold:#f5ae68;--pj-coral:#ef7958;--pj-edge:rgba(255,194,139,.17)}
 html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{background:#08070b!important;color:#f8f3ec}
-body:before{z-index:-3!important;background:radial-gradient(ellipse at 78% 7%,rgba(210,111,67,.13),transparent 34%),radial-gradient(ellipse at 12% 36%,rgba(94,65,102,.14),transparent 39%),radial-gradient(ellipse at 76% 72%,rgba(190,104,66,.09),transparent 36%),linear-gradient(180deg,#09080d 0%,#0a080d 52%,#08070b 100%)!important}
+html{background:#08070b!important}body{background:transparent!important;color:#f8f3ec}
+body:before{z-index:-1!important;background:radial-gradient(ellipse at 78% 7%,rgba(210,111,67,.13),transparent 34%),radial-gradient(ellipse at 12% 36%,rgba(94,65,102,.14),transparent 39%),radial-gradient(ellipse at 76% 72%,rgba(190,104,66,.09),transparent 36%),linear-gradient(180deg,#09080d 0%,#0a080d 52%,#08070b 100%)!important}
 .aura{opacity:.48;mix-blend-mode:screen}.noise{opacity:.022!important}
 .topbar{padding:13px clamp(16px,4vw,56px)!important;background:rgba(8,7,11,.76)!important;border-bottom-color:rgba(255,196,145,.12)!important}
 .brand img{width:40px!important;height:40px!important;box-shadow:0 0 28px rgba(255,155,83,.24)!important}.menu-toggle{padding:9px 14px!important}
