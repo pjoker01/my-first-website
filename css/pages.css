@@ -93,3 +93,62 @@ body:after{
 @media(prefers-reduced-motion:reduce){
   body:after{animation:none}
 }
+
+
+/* PJ GLOBAL GOLDEN SUNSET SYSTEM — shared across every public page */
+:root{--bg:#08070b;--pj-amber:#ffd39a;--pj-gold:#f5ae68;--pj-coral:#ef7958;--pj-edge:rgba(255,194,139,.17)}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+html{background:#08070b!important}body{background:transparent!important;color:#f8f3ec}
+body:before{z-index:-1!important;background:radial-gradient(ellipse at 78% 7%,rgba(210,111,67,.13),transparent 34%),radial-gradient(ellipse at 12% 36%,rgba(94,65,102,.14),transparent 39%),radial-gradient(ellipse at 76% 72%,rgba(190,104,66,.09),transparent 36%),linear-gradient(180deg,#09080d 0%,#0a080d 52%,#08070b 100%)!important}
+.aura{opacity:.48;mix-blend-mode:screen}.noise{opacity:.022!important}
+.topbar{padding:13px clamp(16px,4vw,56px)!important;background:rgba(8,7,11,.76)!important;border-bottom-color:rgba(255,196,145,.12)!important}
+.brand img{width:40px!important;height:40px!important;box-shadow:0 0 28px rgba(255,155,83,.24)!important}.menu-toggle{padding:9px 14px!important}
+.page{padding:clamp(44px,7vh,78px) clamp(18px,6vw,86px) 76px!important;animation:none!important}
+.page h1{font-size:clamp(2.55rem,6.1vw,5.6rem)!important;line-height:.91!important;letter-spacing:-.065em!important;margin:12px 0 20px!important;max-width:900px!important}
+.page-intro{font-size:clamp(.88rem,1.1vw,1rem)!important;line-height:1.72!important;color:#c0b5ab!important}
+.page-kicker,.number,.panel small{color:#e8b77e!important}
+.content-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;background:transparent!important;border:0!important;margin-top:38px!important}
+.panel{min-height:175px!important;padding:22px!important;border:1px solid var(--pj-edge)!important;border-radius:17px!important;background:linear-gradient(145deg,rgba(31,24,25,.76),rgba(11,11,17,.78))!important;box-shadow:0 18px 48px rgba(0,0,0,.18)!important;backdrop-filter:blur(14px);transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s!important}
+.panel:nth-child(n){background-image:linear-gradient(145deg,rgba(31,24,25,.76),rgba(11,11,17,.78))!important}
+.panel h2{font-size:clamp(1.05rem,1.45vw,1.35rem)!important;margin:25px 0 8px!important;line-height:1.08!important}
+.panel p{font-size:.73rem!important;line-height:1.65!important;color:#b7aaa0!important}
+.panel:hover{transform:translateY(-5px)!important;border-color:rgba(255,194,139,.4)!important;background:linear-gradient(145deg,rgba(48,31,27,.82),rgba(13,12,19,.86))!important}
+.info-band,.pricing-info{margin-top:48px!important;padding:32px 0!important;gap:5vw!important;border-color:rgba(255,190,130,.14)!important}
+.info-band h2,.pricing-info h2{font-size:clamp(1.8rem,4.2vw,3.7rem)!important;line-height:.96!important;margin-top:10px!important}
+.check-list p{padding:12px 0!important;font-size:.74rem!important;line-height:1.55!important}
+.price-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin-top:38px!important}
+.price{padding:24px!important;border-radius:19px!important;border-color:var(--pj-edge)!important;background:linear-gradient(145deg,rgba(31,25,26,.83),rgba(11,12,17,.86))!important;box-shadow:0 18px 50px rgba(0,0,0,.2)!important;backdrop-filter:blur(14px)}
+.price.featured{background:linear-gradient(145deg,rgba(58,37,28,.86),rgba(13,12,18,.9))!important;border-color:rgba(255,190,126,.42)!important}
+.price h2{font-size:clamp(1.9rem,3vw,2.8rem)!important;margin:14px 0 5px!important}
+.price p,.price li{font-size:.7rem!important;line-height:1.65!important;color:#c1b4a8!important}.price ul{padding:8px 0 14px!important;line-height:1.8!important}
+.cta-box{margin-top:46px!important;padding:clamp(28px,4vw,48px)!important;border-radius:22px!important;border-color:var(--pj-edge)!important;background:radial-gradient(ellipse at 75% 0,rgba(255,167,97,.13),transparent 48%),rgba(18,15,19,.56)!important}
+.faq{margin-top:48px!important}.faq details{padding:16px 0!important}.faq summary{font-size:.9rem!important}.faq details p{font-size:.74rem!important;line-height:1.7!important}
+.page-footer{background:rgba(8,7,11,.38);border-top-color:rgba(255,190,130,.12)!important}
+.wa{box-shadow:0 0 28px rgba(37,211,102,.2)!important}
+.pj-global-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:rgba(255,255,255,.035);pointer-events:none}
+.pj-global-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#fff0ca,#ffc17d,#ee7957);box-shadow:0 0 14px rgba(255,151,88,.7)}
+.pj-reveal{opacity:0;transform:translate3d(0,28px,0) scale(.992);filter:blur(3px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),filter .85s ease;transition-delay:var(--pj-delay,0ms)}
+.pj-reveal.pj-in-view{opacity:1;transform:none;filter:none}
+.pj-reveal-child{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--pj-delay,0ms)}
+.pj-reveal-child.pj-in-view{opacity:1;transform:none}
+@media(max-width:900px){.content-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.price:nth-child(3){grid-column:1/-1}}
+@media(max-width:600px){
+ .topbar{padding:10px 14px!important}.brand img{width:36px!important;height:36px!important}
+ .page{padding:40px 16px 58px!important;min-height:0!important}
+ .page h1{font-size:clamp(2.25rem,10.2vw,3.25rem)!important;line-height:.93!important;margin:10px 0 16px!important}
+ .page-kicker{font-size:.55rem!important;letter-spacing:.18em!important}.page-intro{font-size:.8rem!important;line-height:1.65!important}
+ .content-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-top:27px!important}
+ .panel{min-height:158px!important;padding:15px 13px!important;border-radius:14px!important}
+ .panel h2{font-size:.98rem!important;margin:18px 0 7px!important}.panel p{font-size:.65rem!important;line-height:1.55!important}.panel small{font-size:.5rem!important}
+ .info-band,.pricing-info{grid-template-columns:1fr!important;gap:15px!important;margin-top:34px!important;padding:25px 0!important}
+ .info-band h2,.pricing-info h2{font-size:clamp(1.8rem,8vw,2.55rem)!important}
+ .check-list p{font-size:.68rem!important;padding:10px 0!important}
+ .price-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-top:26px!important}
+ .price{padding:17px 13px!important;border-radius:15px!important}.price h2{font-size:1.85rem!important;margin:11px 0 4px!important}
+ .price p,.price li{font-size:.62rem!important;line-height:1.5!important}.price ul{padding:6px 0 10px!important;line-height:1.65!important}.price:nth-child(3){grid-column:1/-1}
+ .cta-box{margin-top:30px!important;padding:27px 19px!important;border-radius:18px!important}
+ .faq{margin-top:34px!important}.faq details{padding:13px 0!important}.faq summary{font-size:.78rem!important}
+ .page-footer{padding:25px 16px!important}.pj-reveal{transform:translate3d(0,18px,0) scale(.995);filter:blur(2px)}
+}
+@media(max-width:360px){.content-grid,.price-grid{grid-template-columns:1fr!important}.price:nth-child(3){grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.pj-reveal,.pj-reveal-child{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.pj-global-progress{display:none!important}}
