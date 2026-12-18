@@ -58,9 +58,9 @@ const toggle=document.getElementById("menuToggle"),drawer=document.getElementByI
  'use strict';
  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  var bar=document.querySelector('.pj-global-progress');
- if(!bar){bar=document.createElement('div');bar.className='pj-global-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';document.body.appendChild(bar);}
- var fill=bar.firstElementChild,ticking=false;
- function progress(){var d=document.documentElement,max=d.scrollHeight-innerHeight;fill.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';ticking=false;}
+ if(!bar&&!document.querySelector('.home-main')){bar=document.createElement('div');bar.className='pj-global-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';document.body.appendChild(bar);}
+ var fill=bar&&bar.firstElementChild,ticking=false;
+ function progress(){if(fill){var d=document.documentElement,max=d.scrollHeight-innerHeight;fill.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';}ticking=false;}
  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(progress);}}
  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});progress();
  if(reduce)return;
