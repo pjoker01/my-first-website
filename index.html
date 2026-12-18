@@ -28,6 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/pages.css">
 <link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/golden-sunset-cinematic.css">
 <link rel="icon" type="image/svg+xml" href="assets/pj-web-development-icon.svg">
 
 <script type="application/ld+json">
@@ -348,6 +349,7 @@
 (function(){var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;function shoot(){var star=document.createElement('span');star.className='shooting-star';var sx=(58+Math.random()*42).toFixed(1)+'vw';var sy=(Math.random()*56).toFixed(1)+'vh';star.style.setProperty('--sx',sx);star.style.setProperty('--sy',sy);star.style.setProperty('--length',(70+Math.random()*100).toFixed(0)+'px');star.style.setProperty('--angle',(125+Math.random()*25).toFixed(0)+'deg');star.style.setProperty('--travel-x',(-180-Math.random()*160).toFixed(0)+'px');star.style.setProperty('--travel-y',(110+Math.random()*150).toFixed(0)+'px');document.body.appendChild(star);window.setTimeout(function(){star.remove();},1200);}function schedule(){window.setTimeout(function(){shoot();if(Math.random()>.62)window.setTimeout(shoot,350);schedule();},2200+Math.random()*4000);}schedule();})();
 </script>
 <script src="js/pages.js"></script>
+<script src="js/cinematic-scroll.js" defer></script>
 
 <style id="pj-unified-assistant-style">
 #pj-unified-assistant-launch{position:fixed;right:20px;bottom:96px;z-index:9998;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,190,126,.55);border-radius:999px;padding:12px 17px;background:linear-gradient(125deg,#ffd39a,#ff965f 65%,#e96a4b);color:#291713;font:800 13px Manrope,Arial,sans-serif;box-shadow:0 10px 38px rgba(0,0,0,.3),0 0 25px rgba(255,145,79,.22);cursor:pointer}
