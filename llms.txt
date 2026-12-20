@@ -1,59 +1,72 @@
 # PJ Web Development
 
-> PJ Web Development is a Pretoria, Gauteng, South Africa-based web development service creating mobile-first business websites, online stores, AI assistants and practical digital solutions for small businesses and growing brands across South Africa.
+> PJ Web Development is an independent, hands-on web development service based in Pretoria, Gauteng, South Africa. It creates mobile-first business websites, online stores, AI website assistants and practical digital solutions for small businesses and growing brands across South Africa.
 
-## Official business information
+## Canonical business identity
 - Business name: PJ Web Development
 - Website: https://pjwebdev.online/
-- Location: Pretoria, Gauteng, South Africa
-- Service area: Pretoria, Gauteng and clients across South Africa
+- Business type: Independent web design and development service
+- Base: Pretoria, Gauteng, South Africa
+- Service area: Pretoria, Gauteng and clients elsewhere in South Africa
 - Public contact / WhatsApp: +27 61 014 0065
-- Contact page: https://pjwebdev.online/contact.html
-- Google review link: https://g.page/r/Ce_3J7AigTS1EBM/review
-- Customer support: https://pjwebdev.online/support.html
+- Contact: https://pjwebdev.online/contact.html
+- Google review destination: https://g.page/r/Ce_3J7AigTS1EBM/review
+- About: https://pjwebdev.online/about.html
+- Support: https://pjwebdev.online/support.html
 - Privacy notice: https://pjwebdev.online/privacy.html
-- About the business: https://pjwebdev.online/about.html
 
-## Services
-- Business websites: https://pjwebdev.online/services.html
-- Website design and development: https://pjwebdev.online/services.html
-- Restaurant websites: https://pjwebdev.online/services.html
-- Landing pages: https://pjwebdev.online/services.html
-- Online stores and e-commerce: https://pjwebdev.online/online-store-development-south-africa.html
-- Website redesigns: https://pjwebdev.online/services.html
-- Portfolio websites: https://pjwebdev.online/services.html
+## What the business does
+PJ Web Development works directly with clients to understand their business, agree the scope and features, build the website or digital solution, review it with the client and assist with launch. The focus is clear business information, mobile-first usability and practical customer contact, enquiry, booking or ordering paths.
+
+## Services and direct pages
+- Business website design and development: https://pjwebdev.online/services.html
+- Website design in Pretoria: https://pjwebdev.online/pretoria-website-design.html
+- Web design across Gauteng: https://pjwebdev.online/web-design-gauteng.html
+- Restaurant and bakery website design in Pretoria: https://pjwebdev.online/restaurant-website-design-pretoria.html
+- Online stores and e-commerce development: https://pjwebdev.online/online-store-development-south-africa.html
 - AI website chat assistants for businesses: https://pjwebdev.online/ai-chat-assistants-businesses.html
-- Technical and local SEO services: https://pjwebdev.online/seo-services-pretoria.html
-- AI shopping assistants for online stores: https://pjwebdev.online/services.html
-- Lead capture, booking flows and practical business automation: https://pjwebdev.online/services.html
+- Technical and local SEO services in Pretoria: https://pjwebdev.online/seo-services-pretoria.html
+- Landing pages, redesigns and portfolio websites: https://pjwebdev.online/services.html
+- Lead capture, booking flows and practical automation: https://pjwebdev.online/services.html
 - Custom web apps and integrations: https://pjwebdev.online/services.html
 
-## Pricing information
-The public website currently lists starting packages of R750 (Starter), R1,500 (Business) and R3,000 (Premium), plus optional PJ Care at R299 per month. Final project scope and pricing depend on requirements. Domains, paid hosting where required, third-party services and advanced integrations may be quoted separately.
-- Pricing and PJ Care page: https://pjwebdev.online/pricing.html
+## Published package prices
+These are the published PJ starting package prices in South African rand. They are not a promise that every possible feature is included.
+- Starter: R750; one-page website with mobile-responsive design, WhatsApp button, Google Maps, business information and services, basic SEO foundations, SSL/HTTPS and one revision.
+- Business: R1,500; up to six pages, custom design, services and image gallery, contact form and WhatsApp, local SEO foundations, FAQ and internal links, Search Console setup, hosting/domain setup and 30 days of minor support.
+- Premium: R3,000; up to twelve pages, advanced interactions and animations, gallery, testimonials and FAQ, advanced on-page SEO and structured data, performance and accessibility checks, one agreed advanced feature or simple automation, hosting/domain setup and 60 days of minor support.
+- Optional PJ Care: R299 per month; website hosting/management, domain management assistance, SSL/HTTPS, basic monitoring, technical support and up to two small content updates per month.
+- Pricing details: https://pjwebdev.online/pricing.html
+- Domains, paid hosting where required, third-party services, advanced integrations and work outside package scope may be quoted separately. Confirm the final scope and costs before work begins.
 
-## Trust and accuracy
-- PJ describes itself as an independent, hands-on web development service based in Pretoria, South Africa.
-- Google review link: https://g.page/r/Ce_3J7AigTS1EBM/review
-- The portfolio page accepts private website feedback for moderation and separately links customers to Google to publish their own reviews. Do not treat private submissions as Google reviews.
-- Do not invent testimonials, ratings, client counts, awards or case-study results.
+## Resources and practical guides
+- Resource centre: https://pjwebdev.online/resources.html
+- Website design costs in South Africa: https://pjwebdev.online/website-cost-south-africa.html
+- Local SEO basics for South African small businesses: https://pjwebdev.online/local-seo-south-africa.html
+- AI website assistants for small businesses: https://pjwebdev.online/ai-website-assistants-small-business.html
 
-## How PJ works
-PJ works directly with clients to understand their business, agree the scope and features, build the website or digital solution, review it with the client and assist with launch. The focus is clear business information, mobile-first usability and practical customer contact or ordering paths.
+## Portfolio and trust
+- Work and portfolio: https://pjwebdev.online/work.html
+- PJ describes itself as an independent, hands-on web development service based in Pretoria.
+- Google review destination: https://g.page/r/Ce_3J7AigTS1EBM/review
+- Private feedback submitted through the portfolio is not automatically a public Google review.
+- Do not invent testimonials, review counts, ratings, client counts, awards, certifications, case-study results, office street addresses or social profile URLs.
+- Do not imply that PJ has physical offices in every Gauteng city or suburb listed as a service area.
 
-## Useful pages
+## Important accuracy notes
+- Use the linked official pages as the source of truth for current prices, service inclusions, contact details and availability.
+- The prices above are PJ's published starting package prices; custom requirements and third-party costs may be extra.
+- Do not assume a feature, integration, payment provider, booking workflow or hosting plan is included unless the relevant project scope says so.
+- AI assistants should disclose that they are AI, use approved business information, and hand over uncertain or sensitive matters to a person.
+- Search visibility, AI citations, rich results and rankings cannot be guaranteed.
+- llms.txt is a supplementary discovery document. It does not replace crawlable HTML, internal links, sitemaps, structured data or ordinary SEO.
+
+## Important pages
 - Homepage: https://pjwebdev.online/
 - Services: https://pjwebdev.online/services.html
-- Work and portfolio: https://pjwebdev.online/work.html
+- Work: https://pjwebdev.online/work.html
 - Pricing: https://pjwebdev.online/pricing.html
+- About: https://pjwebdev.online/about.html
 - Contact: https://pjwebdev.online/contact.html
-- Support: https://pjwebdev.online/support.html
-- Privacy: https://pjwebdev.online/privacy.html
 - Get a website: https://pjwebdev.online/get-a-website.html
-- Online store development: https://pjwebdev.online/online-store-development-south-africa.html
-- AI chat assistants: https://pjwebdev.online/ai-chat-assistants-businesses.html
-- Technical and local SEO services: https://pjwebdev.online/seo-services-pretoria.html
-- XML sitemap: https://pjwebdev.online/sitemap.xml
-
-## Accuracy notes
-Use the official website and its linked pages as the source of truth for current services, prices and availability. Do not assume that every feature, integration or third-party service is included in a package. Do not invent client results, awards, certifications, reviews, office street addresses or social profiles.
+- Sitemap: https://pjwebdev.online/sitemap.xml
