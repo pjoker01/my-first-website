@@ -164,6 +164,33 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/pj-web-development-icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
   <script async src="https://pjseo-agent.ai.studio/api/analytics/client-1797970655098-4s4s/track.js"></script>
+<style>
+/* PJ Horizon — homepage-only art direction */
+.home-main .pj-cinematic-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;width:min(1440px,92%);min-height:calc(100svh - 76px);gap:0}
+.home-main .pj-cinematic-hero .home-title{font-size:clamp(3.1rem,6.7vw,7.4rem);line-height:.94;letter-spacing:-.075em;max-width:100%}
+.home-main .pj-cinematic-hero .home-title em{display:inline-block;font-style:normal}
+.home-main .pj-horizon-art{position:relative;min-height:0;aspect-ratio:700/620;width:100%;overflow:visible;filter:none;isolation:isolate}
+.pj-horizon-svg{display:block;width:100%;height:100%;overflow:visible;animation:hz-drift 12s ease-in-out infinite alternate}
+.hz-orbits{transform-origin:350px 310px;animation:hz-orbit 36s linear infinite}
+.hz-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(2rem,6vw,6rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.08em;color:#fff1dc;text-shadow:0 0 40px #e9a16d80}
+.hz-coordinate{position:absolute;color:#e8c7a0;font:600 clamp(.58rem,.8vw,.75rem)/1.4 Manrope,sans-serif;letter-spacing:.18em;padding:10px 13px;border-left:1px solid #e9b17b;background:linear-gradient(90deg,#17151dd9,transparent)}
+.hz-a{left:2%;top:31%}.hz-b{right:1%;top:19%}.hz-c{right:4%;bottom:19%}
+.home-main .home-section{min-height:0;padding-block:clamp(65px,10vw,130px)}
+.home-main .home-service-grid{gap:1px;background:#d5ad8326;border:1px solid #d5ad8326;border-radius:0}
+.home-main .home-service{border:0;border-radius:0;min-height:210px;background:#10121b;box-shadow:none}
+.home-main .home-service:first-child{grid-column:span 2;background:radial-gradient(ellipse at 90% 0,#563526,transparent 65%),#10121b}
+.home-main .home-service:hover{transform:none;background-color:#1b202e}
+.home-main .home-work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.home-main .home-project{border-radius:6px}
+.home-main .home-project-art{height:clamp(260px,35vw,480px)}
+.home-main .home-project-art strong{font-size:clamp(1.5rem,3vw,3rem);line-height:1.05}
+.home-main .home-project-copy{padding:22px}
+.home-main .home-section-intro,.home-main .home-service p,.home-main .home-solution p{font-size:clamp(.9rem,1.1vw,1rem);line-height:1.75}
+.home-main .home-strip{background:transparent;backdrop-filter:none}
+@keyframes hz-drift{from{transform:translateY(-5px)}to{transform:translateY(7px)}}@keyframes hz-orbit{to{transform:rotate(360deg)}}
+@media(max-width:760px){.home-main .pj-cinematic-hero{display:flex;flex-direction:column;align-items:stretch;padding-top:55px;gap:8px}.home-main .pj-cinematic-hero .home-title{font-size:clamp(2.8rem,11vw,5rem)}.home-main .pj-horizon-art{min-height:0;max-width:520px;margin:0 auto}.home-main .home-service-grid{grid-template-columns:1fr}.home-main .home-service:first-child{grid-column:auto}.home-main .home-service{min-height:0;padding:24px}.home-main .home-solution-grid{grid-template-columns:1fr}.home-main .home-solution{min-height:0;padding:24px}.home-main .home-work-grid{grid-template-columns:1fr;gap:18px}.home-main .home-project-art{height:290px}.home-main .home-project-copy strong{font-size:1rem}.home-main .home-project-copy span{font-size:.85rem}.home-main .home-strip-item span{font-size:.9rem}.home-main .home-section-intro{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.pj-horizon-svg,.hz-orbits{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="galaxy-backdrop" aria-hidden="true"><div class="galaxy-stars"></div><div class="galaxy-nebula"></div><div class="galaxy-disk"></div><div class="galaxy-core"></div><div class="galaxy-planet"></div><div class="orbital-stars" id="orbitalStars"></div></div>
@@ -171,7 +198,7 @@
 <div class="noise" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="PJ Web Development home"><img src="assets/pj-web-development-icon.svg" alt="PJ Web Development logo"><span class="brand-copy"><strong>PJ Web Development</strong><small>MODERN WEBSITES</small></span></a>
+  <a class="brand" href="index.html" aria-label="PJ Web Development home"><img src="assets/pj-web-development-icon.svg" alt="PJ Web Development logo"><span class="brand-copy"><strong>PJ Web Development</strong><small>DIGITAL STUDIO / ZA</small></span></a>
   <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="drawer"><span class="menu-icon"><i></i></span>MENU</button>
 </header>
 
@@ -194,7 +221,7 @@
   <section class="home-hero pj-cinematic-hero" aria-labelledby="home-title">
     <div class="home-hero-copy pj-hero-copy">
       <p class="home-kicker"><span class="pj-live-dot"></span> PJ WEB DEVELOPMENT · PRETORIA, SOUTH AFRICA</p>
-      <h1 class="home-title" id="home-title">Web Design &amp; SEO for Pretoria Businesses</h1>
+      <h1 class="home-title" id="home-title">Web Design &amp; SEO.<br><em>Beyond the ordinary.</em></h1>
       <p class="home-lead">We build premium websites, online stores, intelligent AI assistants and custom digital tools that help businesses move forward.</p>
       <div class="home-actions">
         <a class="btn primary" href="services.html">Explore Our Services ↗</a>
@@ -202,14 +229,17 @@
       </div>
       <p class="home-micro">WEBSITES · AI · E-COMMERCE · CUSTOM SOFTWARE · SEO</p>
     </div>
-    <div class="home-visual pj-orbit-visual" aria-label="A futuristic digital workspace representing PJ Web Development">
-      <div class="pj-hero-sun"></div><div class="pj-hero-ring pj-ring-one"></div><div class="pj-hero-ring pj-ring-two"></div>
-      <div class="pj-hero-planet"><span>PJ</span></div>
-      <div class="pj-holo-card pj-holo-main"><small>THE DIGITAL FRONTIER</small><strong>Ideas into<br><em>real impact.</em></strong><span class="pj-holo-line"></span><span class="pj-holo-foot">PJ WEB DEVELOPMENT / 2026</span></div>
-      <div class="pj-holo-card pj-holo-float pj-holo-left"><span class="pj-holo-icon">✦</span><b>AI SYSTEMS</b><small>Intelligence that works</small></div>
-      <div class="pj-holo-card pj-holo-float pj-holo-right"><span class="pj-holo-icon">⌘</span><b>WEB EXPERIENCES</b><small>Built to move business</small></div>
-      <span class="pj-visual-caption">INNOVATE · CREATE · GROW</span>
-    </div>
+    <div class="home-visual pj-orbit-visual pj-horizon-art" aria-hidden="true">
+<svg viewBox="0 0 700 620" class="pj-horizon-svg" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="hzplanet" cx="30%" cy="24%" r="78%"><stop stop-color="#fff0c5"/><stop offset=".15" stop-color="#e5a063"/><stop offset=".42" stop-color="#754455"/><stop offset=".76" stop-color="#14253f"/><stop offset="1" stop-color="#060910"/></radialGradient><radialGradient id="hzhalo"><stop stop-color="#e6a15e" stop-opacity=".3"/><stop offset="1" stop-color="#e6a15e" stop-opacity="0"/></radialGradient><linearGradient id="hzring"><stop stop-color="#ffcd89"/><stop offset=".55" stop-color="#e78d61"/><stop offset="1" stop-color="#547bc5"/></linearGradient><clipPath id="hzclip"><circle cx="350" cy="310" r="151"/></clipPath></defs>
+<circle cx="350" cy="310" r="300" fill="url(#hzhalo)"/>
+<g fill="none" stroke="#b8c7e2" opacity=".18"><circle cx="350" cy="310" r="228" stroke-dasharray="1 9"/><circle cx="350" cy="310" r="257" stroke-dasharray="38 14 2 14"/><path d="M350 20V85M350 535V600M60 310H120M580 310H640"/></g>
+<g class="hz-orbits" fill="none" stroke="url(#hzring)"><ellipse cx="350" cy="310" rx="290" ry="90" transform="rotate(-28 350 310)" opacity=".65"/><ellipse cx="350" cy="310" rx="265" ry="72" transform="rotate(28 350 310)" opacity=".4"/><ellipse cx="350" cy="310" rx="235" ry="115" transform="rotate(-65 350 310)" opacity=".28"/><circle cx="603" cy="180" r="4" fill="#ffd6a0"/></g>
+<circle cx="350" cy="310" r="151" fill="url(#hzplanet)" stroke="#eab37c" stroke-width=".7"/>
+<g clip-path="url(#hzclip)" fill="none" stroke="#ffd7a1" opacity=".19"><ellipse cx="350" cy="160" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="185" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="210" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="235" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="260" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="285" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="310" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="335" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="360" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="385" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="410" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="435" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="460" rx="160" ry="29" transform="rotate(-25 350 310)"/><ellipse cx="350" cy="310" rx="78" ry="151" transform="rotate(25 350 310)"/><ellipse cx="350" cy="310" rx="120" ry="151" transform="rotate(25 350 310)"/></g>
+<path d="M105 416Q350 465 601 177" fill="none" stroke="url(#hzring)" stroke-width="1.5"/>
+<g fill="#ffe4bc" font-family="monospace" font-size="10" letter-spacing="3"><text x="48" y="100">PJ / HORIZON</text><text x="485" y="545">ZA · DIGITAL STUDIO</text></g>
+</svg><div class="hz-coordinate hz-a">01 / CREATE</div><div class="hz-coordinate hz-b">02 / CONNECT</div><div class="hz-coordinate hz-c">03 / EVOLVE</div><span class="hz-center">PJ</span></div>
   </section>
 
   <section class="home-strip" aria-label="PJ Web Development highlights">
