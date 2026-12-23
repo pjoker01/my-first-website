@@ -167,8 +167,9 @@
 
 <link rel="stylesheet" href="css/pj-signature.css">
 <link rel="preload" as="image" href="assets/pj-hero-sculpture.webp">
+<link rel="stylesheet" href="css/pj-sunset-story.css">
 </head>
-<body class="signature-home">
+<body class="signature-home pj-story-home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="signature-header">
   <a class="signature-brand" href="/" aria-label="PJ Web Development home"><img src="assets/pj-web-development-icon.svg" alt="" width="44" height="44"><span>PJ<span class="brand-second"> Web Development</span></span></a>
@@ -181,7 +182,7 @@
 </header>
 
 <main id="main">
-<section class="signature-hero" aria-labelledby="hero-title">
+<section class="signature-hero" data-pj-tone="gold" aria-labelledby="hero-title">
   <div class="hero-art" aria-hidden="true"><img src="assets/pj-hero-sculpture.webp" alt="" width="1660" height="934" fetchpriority="high"></div>
   <div class="hero-inner wrap">
     <div class="hero-copy">
@@ -191,10 +192,21 @@
       <div class="hero-actions"><a class="button button-gold" href="get-a-website.html">Start a project <span aria-hidden="true">↗</span></a><a class="button button-clear" href="#selected-work">Explore our work <span aria-hidden="true">↓</span></a></div>
     </div>
   </div>
-  <div class="hero-foot wrap"><span>Design that gets noticed.</span><span>Technology with purpose.</span><span>Made for South African business.</span></div>
+  <div class="hero-foot wrap"><a class="story-scroll" href="#golden-hour"><span class="story-sun" aria-hidden="true"></span> Capture the moment <span aria-hidden="true">↓</span></a><span>Design with purpose. Built for the future.</span></div>
 </section>
 
-<section class="signature-section wrap capabilities" aria-labelledby="cap-title">
+<section class="golden-hour-scene" id="golden-hour" aria-labelledby="golden-hour-title" data-pj-tone="gold">
+  <div class="golden-hour-image" aria-hidden="true"></div>
+  <div class="golden-hour-horizon" aria-hidden="true"></div>
+  <div class="wrap golden-hour-copy">
+    <p class="eyebrow">The PJ philosophy</p>
+    <h2 id="golden-hour-title">Every moment<br>has a <em>horizon.</em></h2>
+    <p>Inspired by the last light of a sunset: a fleeting moment that leaves a lasting impression. We create digital experiences that capture who you are today and carry your ambition into tomorrow.</p>
+    <a class="text-link" href="#capabilities">See how we bring it to life <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<section id="capabilities" data-pj-tone="amber" class="signature-section wrap capabilities" aria-labelledby="cap-title">
   <div class="section-heading reveal"><div><p class="eyebrow">What we do</p><h2 id="cap-title">Beautifully made.<br><em>Built to perform.</em></h2></div><p>From the first impression to the next enquiry, we build the digital experience around your business and your customers.</p></div>
   <div class="service-list">
     <article class="service-entry reveal"><div class="service-symbol web-symbol" aria-hidden="true"><span></span><span></span></div><div><h3>Web design &amp; development</h3><p>Business websites, restaurant menus, landing pages, portfolios and complete redesigns. Mobile-first, memorable and ready for real customers.</p></div><a href="services.html" aria-label="Explore web design services" class="round-arrow">↗</a></article>
@@ -205,7 +217,7 @@
   <div class="service-links"><a class="text-link" href="restaurant-website-design-pretoria.html">Restaurant &amp; bakery websites ↗</a><a class="text-link" href="https://chat.pjwebdev.online/store/client_onb_187f0832891a" target="_blank" rel="noopener noreferrer">Open the store portal ↗</a></div>
 </section>
 
-<section id="selected-work" class="signature-section work-section">
+<section id="selected-work" class="signature-section work-section" data-pj-tone="afterglow">
  <div class="wrap">
   <div class="section-heading reveal"><div><p class="eyebrow">Selected work</p><h2>Built with intent.<br><em>Designed to stand out.</em></h2></div><p>Explore live projects and showcase experiences across hospitality, retail and service businesses.</p></div>
   <div class="work-grid">
@@ -218,7 +230,7 @@
  </div>
 </section>
 
-<section class="signature-section engine-section wrap" aria-labelledby="engine-title">
+<section class="signature-section engine-section wrap" data-pj-tone="dusk" aria-labelledby="engine-title">
  <div class="engine-visual reveal" aria-hidden="true">
   <div class="engine-glow"></div><div class="engine-core"><span>PJ</span></div>
   <div class="engine-track track-one"></div><div class="engine-track track-two"></div>
@@ -229,7 +241,7 @@
  </div>
 </section>
 
-<section class="pricing-section" aria-labelledby="pricing-title">
+<section class="pricing-section" data-pj-tone="warm" aria-labelledby="pricing-title">
  <div class="wrap signature-section">
   <div class="section-heading reveal"><div><p class="eyebrow">Website packages</p><h2 id="pricing-title">Start smart.<br><em>Grow with confidence.</em></h2></div><p>Premium thinking at practical starting prices. Each project is scoped around your business; domains, paid services and advanced features may cost extra.</p></div>
   <div class="signature-prices">
@@ -240,13 +252,13 @@
  </div>
 </section>
 
-<section class="signature-section wrap testimonials" aria-labelledby="reviews-title">
+<section class="signature-section wrap testimonials" data-pj-tone="afterglow" aria-labelledby="reviews-title">
  <div class="section-heading reveal"><div><p class="eyebrow">Customer experiences</p><h2 id="reviews-title">Real feedback.<br><em>Real work.</em></h2></div><p>Only approved customer feedback is published on this site.</p></div>
  <div id="pj-approved-reviews" class="testimonial-grid" aria-live="polite" aria-busy="true"><p>Loading customer feedback…</p></div>
  <div class="service-links"><a class="text-link" href="https://g.page/r/Ce_3J7AigTS1EBM/review" target="_blank" rel="noopener noreferrer">Leave a Google review ↗</a><a class="text-link" href="work.html#pj-review-section">Share website feedback ↗</a></div>
 </section>
 
-<section class="signature-section wrap faq-section" aria-labelledby="faq-title">
+<section class="signature-section wrap faq-section" data-pj-tone="twilight" aria-labelledby="faq-title">
  <div class="faq-heading reveal"><p class="eyebrow">Good to know</p><h2 id="faq-title">Before you<br><em>start.</em></h2><p>Not sure what's right for you? Let's talk about your project.</p><a href="contact.html" class="text-link">Contact PJ ↗</a></div>
  <div class="signature-faq">
   <details><summary>Do I need technical knowledge?</summary><p>No. Tell us about your business and what the website should achieve. PJ handles the technical side.</p></details>
@@ -257,12 +269,12 @@
  </div>
 </section>
 
-<section class="signature-section wrap resources" aria-labelledby="guides-title">
+<section class="signature-section wrap resources" data-pj-tone="twilight" aria-labelledby="guides-title">
  <div class="section-heading reveal"><div><p class="eyebrow">Practical guides</p><h2 id="guides-title">Move forward<br><em>with clarity.</em></h2></div><a class="text-link" href="resources.html">All resources ↗</a></div>
  <div class="resource-list"><a href="website-cost-south-africa.html">Website costs in South Africa <span>↗</span></a><a href="local-seo-south-africa.html">Local SEO basics <span>↗</span></a><a href="ai-website-assistants-small-business.html">AI website assistants <span>↗</span></a></div>
 </section>
 
-<section class="final-cta" aria-labelledby="cta-title"><div class="wrap reveal"><p class="eyebrow">Your next move</p><h2 id="cta-title">Let's make it<br><em>extraordinary.</em></h2><p>Based in Pretoria. Building for businesses across South Africa.</p><div class="hero-actions"><a class="button button-gold" href="get-a-website.html">Start a project ↗</a><a class="button button-clear" href="contact.html">Talk to PJ ↗</a></div></div></section>
+<section class="final-cta" data-pj-tone="gold" aria-labelledby="cta-title"><div class="wrap reveal"><p class="eyebrow">Your next move</p><h2 id="cta-title">Make this moment<br><em>yours.</em></h2><p>Based in Pretoria. Building for businesses across South Africa.</p><div class="hero-actions"><a class="button button-gold" href="get-a-website.html">Start a project ↗</a><a class="button button-clear" href="contact.html">Talk to PJ ↗</a></div></div></section>
 </main>
 
 <footer class="signature-footer">
@@ -281,5 +293,6 @@
  <iframe title="PJ Web Development Assistant" data-src="https://assistant.pjwebdev.online/assistant?embed=true" allow="microphone; autoplay; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </dialog>
 <script src="js/pj-signature.js" defer></script>
+<script src="js/pj-sunset-story.js" defer></script>
 </body>
 </html>
