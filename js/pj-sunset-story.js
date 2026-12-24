@@ -56,3 +56,74 @@
   },{threshold:.08,rootMargin:"0px 0px -5% 0px"});
   document.querySelectorAll(selector).forEach((element,index)=>{element.dataset.pjOrder=String(index);observer.observe(element)});
 })();
+
+/* Mobile contact hub. Native links remain native, including all preview routes.
+   Both contact methods are on demand instead of blocking the content. */
+(() => {
+  const body=document.body;
+  const header=document.querySelector(".signature-header,.topbar,body.pj-story-quote > header");
+  if(!header||typeof HTMLDialogElement==="undefined"||!HTMLDialogElement.prototype.showModal)return;
+  const mobile=matchMedia("(max-width: 740px)");
+  const navToggle=header.querySelector(".signature-menu,.menu-toggle");
+  const whatsappSource=document.querySelector(".whatsapp-launch,.wa");
+  const waHref=whatsappSource?.href||"https://wa.me/27610140065?text=Hi%20PJ%2C%20I%27d%20like%20to%20discuss%20a%20website.";
+  const assistantSrc="https://assistant.pjwebdev.online/assistant?embed=true";
+  const talk=document.createElement("button");
+  talk.className="pj-mobile-talk";talk.type="button";talk.setAttribute("aria-label","Talk to PJ");talk.setAttribute("aria-haspopup","dialog");talk.setAttribute("aria-controls","pj-mobile-contact-sheet");talk.setAttribute("aria-expanded","false");
+  talk.innerHTML='<span class="pj-talk-sun" aria-hidden="true"></span><span>Talk</span>';
+  header.insertBefore(talk,navToggle||null);
+  const sheet=document.createElement("dialog");
+  sheet.id="pj-mobile-contact-sheet";sheet.className="pj-mobile-sheet";sheet.setAttribute("aria-labelledby","pj-mobile-contact-title");
+  sheet.innerHTML='<div class="pj-mobile-sheet-head"><strong id="pj-mobile-contact-title">Talk to PJ</strong><button class="pj-mobile-dismiss" type="button" aria-label="Close contact options">×</button></div><div class="pj-mobile-choices"><button class="pj-mobile-action pj-mobile-primary" type="button" data-pj-chat><span>PJ Assistant<small>Ask about your website or SEO</small></span><span class="pj-mobile-arrow" aria-hidden="true">↗</span></button><a class="pj-mobile-action" data-pj-wa target="_blank" rel="noopener noreferrer"><span>WhatsApp<small>Chat directly with PJ</small></span><span class="pj-mobile-arrow" aria-hidden="true">↗</span></a><a class="pj-mobile-action" href="contact.html"><span>Contact details</span><span class="pj-mobile-arrow" aria-hidden="true">↗</span></a></div>';
+  const wa=sheet.querySelector("[data-pj-wa]");wa.href=waHref;
+  const chat=document.createElement("dialog");
+  chat.id="pj-mobile-chat-dialog";chat.className="pj-mobile-chat";chat.setAttribute("aria-labelledby","pj-mobile-chat-title");
+  chat.innerHTML='<div class="pj-mobile-sheet-head"><strong id="pj-mobile-chat-title">PJ Assistant</strong><button class="pj-mobile-dismiss" type="button" aria-label="Close PJ Assistant">×</button></div><iframe title="PJ Web Development Assistant" allow="microphone; autoplay; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  const frame=chat.querySelector("iframe");
+  body.append(sheet,chat);
+  const focusTalk=()=>{if(mobile.matches)talk.focus({preventScroll:true})};
+  function closeOpenMenu(){
+    if(navToggle?.getAttribute("aria-expanded")==="true"){
+      const drawerClose=document.querySelector("#drawerClose");
+      if(drawerClose&&document.querySelector("#drawer.open"))drawerClose.click();
+      else navToggle.click();
+    }
+  }
+  talk.addEventListener("click",()=>{
+    closeOpenMenu();
+    if(!sheet.open){sheet.showModal();talk.setAttribute("aria-expanded","true");sheet.querySelector(".pj-mobile-dismiss").focus()}
+  });
+  sheet.querySelector(".pj-mobile-dismiss").addEventListener("click",()=>sheet.close());
+  sheet.querySelector("[data-pj-chat]").addEventListener("click",()=>{
+    sheet.close();
+    if(!frame.hasAttribute("src"))frame.src=assistantSrc;
+    if(!chat.open){chat.showModal();chat.querySelector(".pj-mobile-dismiss").focus()}
+  });
+  chat.querySelector(".pj-mobile-dismiss").addEventListener("click",()=>chat.close());
+  wa.addEventListener("click",()=>sheet.close());
+  [sheet,chat].forEach(dialog=>{
+    dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()});
+    dialog.addEventListener("close",()=>{talk.setAttribute("aria-expanded",String(sheet.open||chat.open));if(!sheet.open&&!chat.open)focusTalk()});
+  });
+  addEventListener("message",event=>{
+    if(event.origin==="https://assistant.pjwebdev.online"&&event.source===frame.contentWindow&&event.data?.type==="pj-assistant-close"&&chat.open)chat.close();
+  });
+  // Ensure mobile drawer pages include the same primary routes as the homepage.
+  const drawer=document.querySelector(".drawer-nav");
+  if(drawer){
+    const appendRoute=(path,label)=>{
+      const existing=[...drawer.querySelectorAll("a[href]")].some(a=>a.getAttribute("href")?.replace(/^\.\/|^\//,"")===path);
+      if(existing)return;
+      const a=document.createElement("a");a.href=path;a.textContent=label;
+      a.addEventListener("click",()=>document.querySelector("#drawerClose")?.click());
+      drawer.append(a);
+    };
+    appendRoute("seo-services-pretoria.html","SEO");
+    appendRoute("get-a-website.html","Start a project");
+    appendRoute("contact.html","Contact");
+    navToggle?.setAttribute("aria-controls","drawer");
+    document.querySelector("#drawerClose")?.setAttribute("aria-label","Close menu");
+  }
+  if(navToggle&&!navToggle.hasAttribute("aria-label"))navToggle.setAttribute("aria-label","Menu");
+  body.classList.add("pj-mobile-contact-ready");
+})();
