@@ -1,0 +1,160 @@
+/* PJ Golden Hour — one atmospheric, accessible visual story across all public pages. */
+:root{--pj-story-rgb:231,133,61;--pj-progress:0%;--pj-sun-height:0px;--pj-hero-drift:0px;--pj-gold:#f3cf93;--pj-copper:#ea925c;--pj-rose:#d98783;--pj-deep:#0b090d}
+html{scroll-behavior:smooth}
+.pj-story-home,.pj-story-inner,.pj-story-quote{--pj-story-gold:#ecc58a;--pj-story-warm:#f6e0be}
+.pj-sky-progress{height:3px;position:fixed;inset:0 0 auto;z-index:110;pointer-events:none;background:linear-gradient(90deg,#f8bc5520,#e57a5e22,#9c657c24)}
+.pj-sky-progress:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--pj-progress);background:linear-gradient(90deg,#f9dea5,#edac6a,#ef7b54,#b55f86);box-shadow:0 0 12px #f8a563aa}
+.pj-sky-progress:after{content:"";position:absolute;top:50%;left:var(--pj-progress);width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);background:#ffdc9f;box-shadow:0 0 14px 3px #ed925c9e}
+.pj-story-home .signature-header,.pj-story-inner .topbar{border-bottom-color:rgba(var(--pj-story-rgb),.18)!important;transition:border-color .6s,background-color .6s}
+.pj-story-home .signature-header{background:#0b090be8}
+.pj-story-home .signature-hero{background:#080506;isolation:isolate}
+.pj-story-home .signature-hero:after{background:linear-gradient(90deg,#060405 0%,#090505db 25%,#0d05064d 48%,transparent 68%),linear-gradient(0deg,#0e080a 0%,transparent 21%)}
+.hero-art{transform:translate3d(0,var(--pj-hero-drift),0) scale(1.035);transform-origin:70% 50%;will-change:transform}
+.pj-story-home .hero-art:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 84% 35%,#f8781f28,transparent 60%);mix-blend-mode:screen;pointer-events:none;animation:golden-breath 11s ease-in-out infinite alternate}
+@keyframes golden-breath{from{opacity:.35}to{opacity:.95}}
+.pj-story-home .hero-copy h1{letter-spacing:-.052em;font-size:clamp(4.1rem,8vw,8.8rem)}
+.pj-story-home .hero-copy h1 em{background:linear-gradient(110deg,#fff0cc 4%,#f1c384 46%,#f39b5a 75%,#df7977 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.pj-story-home .hero-copy{animation:hero-copy-arrive 1s cubic-bezier(.2,.75,.25,1) both}
+@keyframes hero-copy-arrive{from{opacity:.7;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pj-story-home .hero-foot{justify-content:flex-start;align-items:center;gap:32px;padding-block:18px 23px;border-color:#ed9d6b27;padding-right:245px}
+.story-scroll{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;color:#f4d198;flex:none}
+.story-scroll:hover{color:#fff1d3}
+.story-sun{width:21px;height:21px;border:1px solid #ffdca4;border-radius:50%;background:linear-gradient(180deg,#fbe6ad 0%,#f59a4d 50%,#733b42 51%,#1f131b 100%);display:inline-block;box-shadow:0 0 22px #f8a35b38}
+.story-scroll span:last-child{animation:story-nudge 2.4s ease-in-out infinite}
+@keyframes story-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.golden-hour-scene{position:relative;isolation:isolate;min-height:clamp(440px,42vw,640px);display:flex;align-items:center;overflow:hidden;background:#1a0a12}
+.golden-hour-image{position:absolute;inset:-7% 0;z-index:-3;background:url("../assets/pj-golden-hour.webp") center 59%/cover no-repeat;transform:translate3d(0,var(--pj-sun-height),0);will-change:transform}
+.golden-hour-scene:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;background:linear-gradient(90deg,#100912ef 1%,#130a10ba 32%,#36100a30 60%,#130a0a08 100%),linear-gradient(0deg,#0e090de8,transparent 23%,transparent 79%,#0e090de0)}
+.golden-hour-horizon{position:absolute;inset:auto 0 0;height:2px;z-index:1;background:linear-gradient(90deg,transparent,#feae6840,#ffcb8a8c,transparent);box-shadow:0 0 25px #fd985345}
+.golden-hour-copy{position:relative;z-index:2;padding-block:75px}
+.golden-hour-copy h2{font:700 clamp(3rem,6.6vw,7.1rem)/.97 var(--display);letter-spacing:-.047em;margin:18px 0 23px;color:#fff4e4;max-width:760px}
+.golden-hour-copy h2 em{color:#f7cb8e}
+.golden-hour-copy p:not(.eyebrow){max-width:530px;font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.75;color:#f4ded0}
+.golden-hour-copy .text-link{margin-top:25px;color:#ffdc9f}
+.pj-story-home{background:linear-gradient(180deg,#0c090d 0%,#150b0e 29%,#100a11 55%,#0c101a 83%,#0c090d 100%)}
+.pj-story-home .section-heading h2,.pj-story-home .engine-copy h2,.pj-story-home .faq-heading h2{letter-spacing:-.042em}
+.pj-story-home main>.signature-section,.pj-story-home .pricing-section,.pj-story-home .work-section{position:relative;isolation:isolate}
+.pj-story-home main>.signature-section:not(.work-section):before{content:"";z-index:-1;position:absolute;inset:0 -4.5vw;pointer-events:none;background:radial-gradient(ellipse at 100% 0%,rgba(var(--pj-local-rgb,231,133,61),.12),transparent 60%)}
+[data-pj-tone="gold"]{--pj-local-rgb:238,157,79}
+[data-pj-tone="amber"]{--pj-local-rgb:235,136,66}
+[data-pj-tone="afterglow"]{--pj-local-rgb:202,90,88}
+[data-pj-tone="dusk"]{--pj-local-rgb:177,101,138}
+[data-pj-tone="twilight"]{--pj-local-rgb:111,114,178}
+[data-pj-tone="warm"]{--pj-local-rgb:240,184,117}
+.pj-story-home .capabilities .service-list{border-top-color:#eeb48538}
+.pj-story-home .service-entry{border-bottom-color:#eeb4852f}
+.pj-story-home .service-symbol{background:linear-gradient(145deg,#30201c,#140f14);border-color:#e8b17a40;color:#f5c995}
+.pj-story-home .service-entry:hover{background:linear-gradient(90deg,#e08b5520,transparent 80%)}
+.pj-story-home .work-section{background:radial-gradient(ellipse at 8% 0%,#402029a8,transparent 50%),linear-gradient(180deg,#170f15,#140e13 67%,#151018);border-color:#d97d6e30}
+.pj-story-home .work-image{border:1px solid #f2b7822c;transition:transform .6s cubic-bezier(.2,.7,.25,1),box-shadow .5s,saturate .4s}
+.pj-story-home .work-card:hover .work-image{transform:translateY(-5px);box-shadow:0 18px 45px #0008}
+.pj-story-home .work-open{background:#f9ddba;color:#251711}
+.pj-story-home .engine-visual{background:radial-gradient(ellipse at 50% 55%,#483039 0%,#231720 42%,#110f19 77%);border-color:#dc9b8840}
+.pj-story-home .engine-glow{background:radial-gradient(circle,#e78b5e40,transparent 68%)}
+.pj-story-home .engine-core{background:radial-gradient(ellipse at 28% 25%,#7a4c3c,#2f222d 38%,#130f18 70%);border-color:#edba84b0;box-shadow:inset -15px -12px 40px #000a,0 0 55px #ee9b7f37}
+.pj-story-home .engine-track{border-color:#f2a56b8c;box-shadow:0 0 22px #fda7742b}
+.pj-story-home .track-two{border-color:#ddb0c643;box-shadow:none}
+.pj-story-home .engine-item{background:#231a22ed;border-color:#d9a78d39}
+.pj-story-home .pricing-section{background:radial-gradient(ellipse at 12% 0%,#f7e1c4 0%,transparent 70%),linear-gradient(145deg,#f4ebe0,#e5d8cb);border-block:1px solid #ddae7c55;color:#27221f}
+.pj-story-home .signature-price{background:#fff8ee;border-color:#bfa88d79}
+.pj-story-home .signature-price-featured{background:radial-gradient(ellipse at 90% 0%,#5a3432 0%,transparent 70%),linear-gradient(145deg,#23191c,#18151a);border-color:#bf8c685a}
+.pj-story-home .signature-price-featured h3{color:#f8e5ca}
+.pj-story-home .testimonial-card,.pj-story-home .testimonial-grid>p{background:linear-gradient(145deg,#2b1b23,#141019);border-color:#d98a9035}
+.pj-story-home .resource-list a{background:linear-gradient(145deg,#20202d,#131421);border-color:#aab0e13a}
+.pj-story-home .resource-list a:hover{border-color:#edbc95}
+.pj-story-home .final-cta{background:#1c1016;min-height:clamp(460px,42vw,650px);display:flex;align-items:center}
+.pj-story-home .final-cta:after{background:linear-gradient(90deg,#100911e8 0%,#1e0c14ba 40%,#30151e18 80%),linear-gradient(0deg,#0c080de8,transparent 35%),url("../assets/pj-golden-hour.webp") center 70%/cover no-repeat}
+.pj-story-home .final-cta h2{font-size:clamp(3.3rem,7.4vw,7.65rem);letter-spacing:-.052em}
+.pj-story-home .final-cta h2 em{color:#ffd59a}
+.pj-story-home .final-cta p:not(.eyebrow){color:#f0dfd4}
+.pj-story-home .signature-footer{background:radial-gradient(ellipse at 100% 0%,#39212a55,transparent 60%),#0d0a10;border-top:1px solid #f09d6b2c}
+/* Native inner routes share a sunset opening, chapter surfaces, and visual story closing. */
+.pj-story-inner{background:#0b090d!important}
+.pj-story-inner:before{background:radial-gradient(ellipse at 85% 2%,rgba(var(--pj-story-rgb),.12),transparent 65%),linear-gradient(145deg,#0f090e,#101019 78%)!important}
+.pj-story-inner .page{position:relative;isolation:isolate}
+.pj-story-inner .page:before{content:"";position:absolute;inset:0 0 auto;height:clamp(275px,30vw,430px);z-index:-1;background:linear-gradient(90deg,#10090e 0%,#10090ee8 26%,#160b1277 63%,#150b1520),linear-gradient(0deg,#0b090d 0%,transparent 45%),url("../assets/pj-golden-hour.webp") center 63%/cover no-repeat;opacity:.8;pointer-events:none}
+.pj-story-inner .page h1{letter-spacing:-.042em!important;text-wrap:balance;max-width:1080px!important}
+.pj-story-inner .page h1 em,.pj-story-inner .info-band h2 em,.pj-story-inner .pricing-info h2 em,.pj-story-inner .contact-main h2 em,.pj-story-inner .contact-next h2 em,.pj-story-inner .contact-information-copy h2 em{color:#f4cc99!important}
+.pj-story-inner .page-kicker,.pj-story-inner .number,.pj-story-inner .panel small{color:#f1b986!important}
+.pj-story-inner .page-intro{color:#d7c7c0!important}
+.pj-story-inner .panel,.pj-story-inner .panel:nth-child(n),.pj-story-inner .price,.pj-story-inner .price:nth-child(n),.pj-story-inner .contact-card,.pj-story-inner .contact-information-item{background:linear-gradient(145deg,rgba(var(--pj-local-rgb,235,136,66),.13),transparent 60%),#17121b!important;border-color:rgba(var(--pj-local-rgb,235,136,66),.24)!important}
+.pj-story-inner .panel:hover,.pj-story-inner .price:hover,.pj-story-inner .contact-card:hover{border-color:#e9a36d80!important;box-shadow:0 18px 50px #0004!important}
+.pj-story-inner .price.featured{background:radial-gradient(ellipse at 70% 0%,#69402c88,transparent 75%),#23191c!important;border-color:#e5a97170!important}
+.pj-story-inner .info-band,.pj-story-inner .pricing-info,.pj-story-inner .contact-next{border-color:rgba(var(--pj-local-rgb,235,136,66),.28)!important;position:relative}
+.pj-story-inner .info-band:before,.pj-story-inner .pricing-info:before,.pj-story-inner .contact-next:before{content:"";position:absolute;inset:1px 0 auto;height:1px;background:linear-gradient(90deg,rgba(var(--pj-local-rgb,235,136,66),.75),transparent 80%);pointer-events:none}
+.pj-story-inner .cta-box,.pj-story-inner .contact-information{background:linear-gradient(90deg,#1b1017ed,#1a121b95),url("../assets/pj-golden-hour.webp") center 66%/cover!important;border-color:#eeb17c44!important}
+.pj-story-inner .cta-box .btn.primary,.pj-story-inner .btn.primary,.pj-story-inner .pj-header-cta,.pj-story-home .button-gold,.pj-story-quote .btn.primary{background:linear-gradient(112deg,#f7deb0,#eeb377 57%,#df966e)!important;color:#18110e!important;border-color:#edbf8e!important}
+.pj-story-inner .faq details,.pj-story-inner .check-list,.pj-story-inner .check-list p{border-color:rgba(var(--pj-local-rgb,235,136,66),.23)!important}
+.pj-story-inner .portal-showcase,.pj-story-inner .portfolio-showcase,.pj-story-inner .pj-enquiry-section,.pj-story-inner .pricing-table-wrap,.pj-story-inner .pj-review-section{position:relative}
+.pj-story-inner .portfolio-card,.pj-story-inner .real-project{border-color:#d9957840!important}
+.pj-story-inner .page-footer{background:radial-gradient(ellipse at 95% 0%,#47233168,transparent 65%),#0e0b12!important;border-top-color:#e9a16b33!important}
+.pj-story-quote{background:radial-gradient(ellipse at 75% 0%,#49252e88,transparent 60%),linear-gradient(180deg,#110b13,#16111b)!important}
+.pj-story-quote .hero,.pj-story-quote main.card{position:relative;isolation:isolate;overflow:hidden}
+.pj-story-quote .hero:before,.pj-story-quote main.card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#130c15f2 0%,#1b0c14b4 48%,#2c141b6b 100%),url("../assets/pj-golden-hour.webp") center 65%/cover no-repeat;pointer-events:none}
+.pj-story-quote .hero h1{letter-spacing:-.04em!important}
+.pj-story-quote .step,.pj-story-quote .other,.pj-story-quote .card:not(main){background:linear-gradient(145deg,#2c1d26,#17121c)!important;border-color:#e7a27b38!important}
+.pj-story-quote .hero .eyebrow,.pj-story-quote .icon{color:#ffd59e!important}
+/* Reveal only on entry; readable even if JavaScript is disabled. No canvas or autoplay video. */
+.pj-story-arrive{animation:pj-story-arrive .82s cubic-bezier(.19,.82,.26,1) both!important;animation-delay:var(--pj-story-delay,0ms)!important}
+@keyframes pj-story-arrive{from{opacity:.48;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.pj-story-home .reveal.in-view:not(.pj-story-arrive){animation:none}
+.pj-story-home .golden-hour-copy.pj-story-arrive{animation-duration:1.05s!important}
+@media(max-width:900px){.pj-story-home .hero-foot{gap:18px;padding-right:225px}.pj-story-home .hero-copy h1{font-size:clamp(3.8rem,8.6vw,7.4rem)}}
+@media(max-width:740px){.pj-story-home .signature-hero:after{display:none}.pj-story-home .hero-art{transform:none;will-change:auto}.pj-story-home .hero-art:after{animation-duration:14s}.pj-story-home .hero-copy h1{font-size:clamp(3.15rem,10.6vw,5.6rem);letter-spacing:-.042em}.pj-story-home .hero-foot{padding-right:0;gap:10px;padding-block:14px 16px}.pj-story-home .hero-foot>span{display:none}.golden-hour-scene{min-height:420px;align-items:flex-start}.golden-hour-image{background-position:69% 60%;inset:-4% 0}.golden-hour-scene:after{background:linear-gradient(90deg,#170c15c9,#16091161 100%),linear-gradient(0deg,#0f090de8,transparent 30%,#1f101d4a 80%)}.golden-hour-copy{padding-block:51px 65px}.golden-hour-copy h2{font-size:clamp(2.65rem,10.3vw,4.3rem);margin:16px 0 19px}.golden-hour-copy p:not(.eyebrow){font-size:.96rem;max-width:330px}.pj-story-home .final-cta{min-height:430px}.pj-story-home .final-cta h2{font-size:clamp(3.15rem,11vw,5.2rem)}.pj-story-home .final-cta:after{background:linear-gradient(90deg,#150b13e8 1%,#261219a2),linear-gradient(0deg,#140b16e3,transparent 60%),url("../assets/pj-golden-hour.webp") 70% center/cover}.pj-story-inner .page:before{height:320px;background:linear-gradient(90deg,#100a13e8,#1e0e1970 100%),linear-gradient(0deg,#0b090d 0%,transparent 70%),url("../assets/pj-golden-hour.webp") 70% 63%/cover;opacity:.72}.pj-story-inner .page h1{text-wrap:initial}.pj-story-arrive{animation-duration:.62s!important}@keyframes pj-story-arrive{from{opacity:.72;transform:translateY(12px)}to{opacity:1;transform:none}}}
+@media(max-width:360px){.pj-story-home .hero-copy h1{font-size:3rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.pj-story-arrive,.pj-story-home .hero-copy,.pj-story-home .hero-art:after,.story-scroll span:last-child{animation:none!important;transform:none!important;opacity:1!important}.hero-art,.golden-hour-image{transform:none!important;will-change:auto!important}.pj-story-home .engine-track{animation:none!important}.pj-story-home .work-card:hover .work-image{transform:none!important}.signature-header,.topbar{transition:none!important}}
+
+/* Golden Hour mobile refinement: the contact launcher belongs to the header,
+   not to the reading area. Keeping the old launchers as progressive fallbacks. */
+.pj-mobile-talk,.pj-mobile-sheet,.pj-mobile-chat{display:none}
+.pj-mobile-sheet[open],.pj-mobile-chat[open]{display:flex}
+.pj-mobile-sheet,.pj-mobile-chat{position:fixed;box-sizing:border-box;inset:auto 0 0;margin:0 auto;max-width:100%;width:min(460px,100%);max-height:calc(100dvh - 16px);padding:0;flex-direction:column;border:1px solid #eeb37766;border-radius:19px 19px 0 0;background:linear-gradient(155deg,#2c1b22,#120d15 72%);color:#fff3e3;box-shadow:0 -18px 80px #0009;font-family:Manrope,Arial,sans-serif;overflow:hidden}
+.pj-mobile-sheet::backdrop,.pj-mobile-chat::backdrop{background:#08050bb3;backdrop-filter:blur(3px)}
+.pj-mobile-sheet[open]{animation:pj-contact-rise .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pj-contact-rise{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.pj-mobile-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid #fff2}
+.pj-mobile-sheet-head strong{font-size:1.08rem;font-weight:800;letter-spacing:-.02em}
+.pj-mobile-dismiss{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid #fff3;background:#ffffff08;color:#fff3e3;border-radius:50%;font-size:1.55rem;line-height:1;cursor:pointer;padding:0}
+.pj-mobile-choices{display:grid;gap:10px;padding:16px 20px max(20px,env(safe-area-inset-bottom));overflow:auto}
+.pj-mobile-action{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;width:100%;box-sizing:border-box;border:1px solid #fff3;border-radius:9px;padding:14px;background:#ffffff08;color:#fff4e6;text-align:left;font:700 .92rem/1.4 Manrope,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.pj-mobile-action small{display:block;font-size:.77rem;line-height:1.4;color:#d7c1b7;font-weight:500;margin-top:3px}
+.pj-mobile-action.pj-mobile-primary{background:linear-gradient(110deg,#f8ddb0,#edb377);color:#20100d;border-color:#f0c58d}
+.pj-mobile-action.pj-mobile-primary small{color:#513022}
+.pj-mobile-action .pj-mobile-arrow{font-size:1.2rem;flex:none}
+.pj-mobile-chat{inset:0;margin:auto;width:min(460px,calc(100% - 12px));height:min(760px,calc(100dvh - 12px));max-height:calc(100dvh - 12px);border-radius:16px}
+.pj-mobile-chat .pj-mobile-sheet-head{flex:none;padding:8px 14px}
+.pj-mobile-chat iframe{display:block;flex:1;width:100%;height:100%;min-height:0;border:0;background:#0e0b13}
+.pj-mobile-talk:focus-visible,.pj-mobile-dismiss:focus-visible,.pj-mobile-action:focus-visible{outline:2px solid #fff1d1;outline-offset:2px}
+@media(max-width:740px){
+  .pj-mobile-contact-ready .whatsapp-launch,.pj-mobile-contact-ready .wa,.pj-mobile-contact-ready #pj-assistant-launch,.pj-mobile-contact-ready #pj-unified-assistant-launch,.pj-mobile-contact-ready .assistant-float,.pj-mobile-contact-ready .pj-chat-launch{display:none!important}
+  .pj-mobile-contact-ready .signature-header,.pj-mobile-contact-ready .topbar{gap:8px!important;padding:0 12px!important}
+  .pj-mobile-contact-ready .signature-brand,.pj-mobile-contact-ready .topbar>.brand{flex:1 1 auto;min-width:0;font-size:.9rem;gap:8px}
+  .pj-mobile-contact-ready .signature-brand>span,.pj-mobile-contact-ready .brand-copy{min-width:0;overflow:hidden}
+  .pj-mobile-contact-ready .signature-brand>span,.pj-mobile-contact-ready .brand-copy strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:clamp(.78rem,3.35vw,.94rem)!important}
+  .pj-mobile-contact-ready .signature-brand img,.pj-mobile-contact-ready .topbar .brand img{flex:none;width:32px!important;height:32px!important}
+  .pj-mobile-contact-ready .pj-mobile-talk{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:6px;min-width:60px;min-height:44px;padding:8px 10px;border:1px solid #e8bd8066;border-radius:7px;background:linear-gradient(125deg,#e9c58e,#dba773);color:#1e120e;font:800 .78rem Manrope,Arial,sans-serif;cursor:pointer}
+  .pj-mobile-talk .pj-talk-sun{width:17px;height:17px;flex:none;border:1px solid #834a3a99;border-radius:50%;background:linear-gradient(#fff6d0,#feab60 52%,#70313f 54%,#331928)}
+  .pj-mobile-contact-ready .signature-menu,.pj-mobile-contact-ready .topbar .menu-toggle{flex:none;display:grid!important;place-items:center;min-width:44px;min-height:44px;padding:0!important;gap:0;font-size:0!important;border-radius:7px!important}
+  .pj-mobile-contact-ready .signature-menu>span:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  .pj-mobile-contact-ready .signature-menu .hamburger,.pj-mobile-contact-ready .menu-toggle .menu-icon{flex:none;margin:0}
+  .pj-mobile-contact-ready .signature-nav.open{max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .pj-mobile-contact-ready .signature-nav a,.pj-mobile-contact-ready .drawer-nav a{min-height:48px;touch-action:manipulation}
+  .pj-mobile-contact-ready .drawer{height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:20px 18px max(20px,env(safe-area-inset-bottom))}
+  .pj-mobile-contact-ready .drawer-head,.pj-mobile-contact-ready .drawer-note{flex-shrink:0}
+  .pj-mobile-contact-ready .drawer-nav{margin-top:6px}
+  .pj-mobile-contact-ready .drawer-nav a{padding:13px 4px;font-size:1.15rem}
+  .pj-mobile-contact-ready .drawer-note{margin-top:20px}
+  .pj-mobile-contact-ready .signature-footer{padding-bottom:34px}
+  .pj-mobile-contact-ready.pj-story-quote>header{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:11px 12px!important}
+  .pj-mobile-contact-ready.pj-story-quote>header>.brand{grid-column:1/3;min-width:0;gap:8px}
+  .pj-mobile-contact-ready.pj-story-quote>header>.brand img{width:32px;height:32px;flex:none}
+  .pj-mobile-contact-ready.pj-story-quote>header>.brand small{display:none}
+  .pj-mobile-contact-ready.pj-story-quote>header>.pj-mobile-talk{grid-column:3;grid-row:1;justify-self:end}
+  .pj-mobile-contact-ready.pj-story-quote>header>.back{min-height:36px;display:flex;align-items:center;justify-content:center;font-size:.68rem;line-height:1.25;text-align:center;padding:6px 5px;border-radius:6px;white-space:normal}
+  .pj-story-home .golden-hour-scene{display:block;min-height:0;padding-top:clamp(168px,47vw,290px);background:#190e17}
+  .pj-story-home .golden-hour-image{inset:-15px 0 auto;height:clamp(260px,67vw,430px);background-position:69% 60%;transform:translate3d(0,var(--pj-sun-height),0)}
+  .pj-story-home .golden-hour-scene:after{background:linear-gradient(180deg,transparent 4%,#170c1520 19%,#190e17 48%,#190e17 100%)}
+  .pj-story-home .golden-hour-copy{padding-block:24px 48px}
+}
+@media(max-width:350px){.pj-mobile-contact-ready .signature-header,.pj-mobile-contact-ready .topbar{padding-inline:9px!important;gap:6px!important}.pj-mobile-contact-ready .signature-brand,.pj-mobile-contact-ready .topbar>.brand{gap:6px}.pj-mobile-contact-ready .pj-mobile-talk{min-width:54px;padding-inline:7px;gap:4px}.pj-mobile-contact-ready .signature-brand img,.pj-mobile-contact-ready .topbar .brand img{width:28px!important;height:28px!important}}
+@media(prefers-reduced-motion:reduce){.pj-mobile-sheet[open]{animation:none!important}.pj-story-home .golden-hour-image{transform:none!important}}
